@@ -23,7 +23,11 @@
 ***
 
 ## Protocolos de aplicacion.
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/d5411900-3dd8-466e-87f0-e0a9e078116d" />
+
 - HTTP: web (protocolo de comunicacion)
 - HTTPS: web seguro 
 - SMTP/ IMAP/ POP3: mail
 - DNS: servicio que perimite la traduccion de Nombres a IP y de IP a nombres (ejemplo de un nombre: hotsname.domain), ademas los DNS ayudan a localizar recursos.
+
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/8e1177ad-01da-40fc-8507-62a3ce6b8233" />
