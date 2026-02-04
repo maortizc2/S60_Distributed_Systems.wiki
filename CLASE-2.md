@@ -19,3 +19,10 @@ informática a** escala**.
 Ya todas las apps hoy en día son distribuidas, muy pocas son
 centralizadas o standalone.
 
+# Taller 
+
+
+
+
+
+
