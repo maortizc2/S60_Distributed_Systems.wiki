@@ -26,4 +26,17 @@
 <img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/48efb33d-76b7-4189-8acb-61f1a00864f4" />
 
 
+Repaso Parcial #1
+
+Transparencia de fallas: cuando sucedan fallas no queremos que el usuario perciba esas fallas, por decir que el servidor se caiga, deberia haber un respaldo para salvar el proceso.
+
+Middleware: es el administrador, el conector.
+
+| ACID | Definición | Ejemplo |
+|--------|------|-----------|
+| A->Atomaticidad | Se hace todo o no se hace nada "todo o nada" | En una transferencia bancaria que falla,la accion no debe hacerse para que sea una accion segura |
+| C->Consistencia | el sistema paso de un estado valido a otro | Como cuando en las redes sociales pasa el estado de un usuario de online a offline |
+| I->Isolation    (aislamiento) | Una sola operación al tiempo | No puedes hacer dos trasferencias al mismo tiempo desde la misma cuenta |
+| D->Durabilidad | una vez dicho algo, el cambio es permanente | El banco dice "exito" y aunque se vaya la luz un segundo después, sigue siendo exitoso |
+
 
