@@ -34,3 +34,9 @@
 - DNS: servicio que perimite la traduccion de Nombres a IP y de IP a nombres (ejemplo de un nombre: hotsname.domain), ademas los DNS ayudan a localizar recursos.
 
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/8e1177ad-01da-40fc-8507-62a3ce6b8233" />
+
+## Modelos de consistencia 
+1. Strict Consistency (Consistencia Estricta)
+2. Sequential Consistency (Consistencia Secuencial)
+3. Eventual Consistency (Consistencia Eventual)
+
