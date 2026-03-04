@@ -11,7 +11,10 @@
 ***
 
 ### IP públicas y privadas
-- NAT: permite que multiples dispositivos compartan una unica direccion IP publica.
+- Router: es el jefe logistico de la casa, es el encargado de repartir los paquetes a la direccion ip que es por el puerto que es
+
+- NAT(Network Address Translation): permite que múltiples dispositivos con IPs privadas salgan a Internet utilizando una única dirección IP pública, traduciendo las peticiones internas hacia el exterior.
+
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/284fbdbd-b2ec-4eaf-9a48-071e7e24d24d" />
 
  > PAT: esto es un tipo especifico de NAT permite que múltiples dispositivos en red privada compartan una única dirección IP publica
