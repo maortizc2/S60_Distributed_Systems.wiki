@@ -31,6 +31,7 @@ Repaso Parcial #1
 Transparencia de fallas: cuando sucedan fallas no queremos que el usuario perciba esas fallas, por decir que el servidor se caiga, deberia haber un respaldo para salvar el proceso.
 
 Middleware: es el administrador, el conector.
+componente de software actúa como un puente para ocultar la complejidad de la red y presentar el sistema como una unidad
 
 | ACID | Definición | Ejemplo |
 |--------|------|-----------|
@@ -39,4 +40,14 @@ Middleware: es el administrador, el conector.
 | I->Isolation    (aislamiento) | Una sola operación al tiempo | No puedes hacer dos trasferencias al mismo tiempo desde la misma cuenta |
 | D->Durabilidad | una vez dicho algo, el cambio es permanente | El banco dice "exito" y aunque se vaya la luz un segundo después, sigue siendo exitoso |
 
+Estilos Arquitectónicos
+1. Arquitectura en Capas
 
+2. Arquitecturas basadas en Objetos
+3. Arquitecturas basadas en Recursos (como REST)
+4. Arquitecturas Publish/Subscribe (Publicador/Suscriptor)
+- Pro:
+Es super desacoplado. El que publica la noticia no tiene que saber si hay 10 o 10 millones de usuarios conectados. Permite que el sistema tenga una escalabilidad más fácil. 
+
+- Contra:
+ 
