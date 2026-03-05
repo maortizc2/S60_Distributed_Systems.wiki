@@ -1,27 +1,80 @@
+# 1. Dirección IP
 
-# Redes/ repaso
- ## Dirección IP  
-- Es un identificador de 32 bits.
+Una dirección **IP** es un identificador de **32 bits** que permite identificar un dispositivo dentro de una red.
+
 <img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/7bf4a296-9973-4382-9d83-3135f0b367a0" />
 
-- Este compuesto por 2 partes, la primera parte se utiliza para identificar la red , la segunda parte se utiliza para el host.
+Una IP está compuesta por **dos partes**:
 
-<img width="200" height="100" alt="image" src="https://github.com/user-attachments/assets/73c80ac9-8f84-4b21-83a0-1804a7a21584" />
+| Parte | Función |
+|------|------|
+| Network | Identifica la red |
+| Host | Identifica el dispositivo |
 
-***
+> Ejemplo:
+> 192.168.1.25
+> 192.168.1 -> red
+> 25 -> host
 
-### IP públicas y privadas
-- Router: es el jefe logistico de la casa, es el encargado de repartir los paquetes a la direccion ip que es por el puerto que es
 
-- NAT(Network Address Translation): permite que múltiples dispositivos con IPs privadas salgan a Internet utilizando una única dirección IP pública, traduciendo las peticiones internas hacia el exterior.
+
+# 2. IP públicas y privadas
+
+## Router
+
+Es el jefe logistico de la casa, es el encargado de repartir los paquetes a la direccion ip que es por el puerto que es.
+
+## NAT(Network Address Translation)
+
+Permite que múltiples dispositivos con IPs privadas salgan a Internet utilizando una única dirección IP pública, traduciendo las peticiones internas hacia el exterior.
+
+> Ejemplo: 
+> - Laptop 192.168.0.2
+> - Celular 192.168.0.3
+> - Tablet 192.168.0.4
 
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/284fbdbd-b2ec-4eaf-9a48-071e7e24d24d" />
 
- > PAT: esto es un tipo especifico de NAT permite que múltiples dispositivos en red privada compartan una única dirección IP publica
+----
 
-- Proxy: tiene la función de recibir diferentes peticiones y redirigir hacia el servidor que procesara la petición. Dos tipos básicos: **forwarding proxy** y **reverse proxy**.
+### PAT
 
-- Port forwarding: reglas del mapeo de puesto hacia direcciones INTERNAS PRIVADAS al mismo puerto o a otro, se configura en el acces router.
+Esto es un tipo especifico de NAT permite que múltiples dispositivos compartan una misma IP publica usando diferentes puertos.
+
+---
+## Proxy
+
+Servidor intermediario que recibe peticiones y las redirige.
+
+| Tipo | Función |
+|-----|-----|
+| Forward Proxy | Representa al cliente |
+| Reverse Proxy | Representa al servidor |
+
+Ejemplo:
+Cliente → Proxy → Servidor
+
+---
+## Port Forwarding
+
+Mapea puertos externos hacia dispositivos internos.
+
+Ejemplo:
+
+``` mermaid 
+Internet 
+↓
+
+Puerto 80
+
+↓
+
+Router
+
+↓
+
+Servidor interno 192.168.0.5
+```
 
 ***
 
