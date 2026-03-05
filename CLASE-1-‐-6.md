@@ -13,8 +13,8 @@ Una IP está compuesta por **dos partes**:
 
 > Ejemplo:
 > 192.168.1.25
-> 192.168.1 -> red
-> 25 -> host
+> - 192.168.1 -> red
+> - 25 -> host
 
 # 2. IP públicas y privadas
 
