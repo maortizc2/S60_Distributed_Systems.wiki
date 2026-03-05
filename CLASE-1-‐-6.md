@@ -16,8 +16,6 @@ Una IP está compuesta por **dos partes**:
 > 192.168.1 -> red
 > 25 -> host
 
-
-
 # 2. IP públicas y privadas
 
 ## Router
@@ -126,6 +124,12 @@ escalados de forma independiente.En el corazón de cada servicio, esta la lógic
 
 - **HTTP/2 permite multiplexar múltiples solicitudes en una sola conexión TCP**, mejorando la eficiencia. Las otras opciones son erróneas porque la latencia física depende de la distancia y el ancho de banda depende del medio, no del protocolo.
 
+
+| Termino | Definicion |
+|-----|-----|
+| Escalabilidad | es crecer manteniendo el rendimiento, existe la escalabilidad horizontal que es cuando se busca mejorar la ram, el diaco duro pero tiene un limite fisico y es muy costoso y tenemos la escalabilidad horizontal que es comprar otro servidor puede ser barato, lo conectas y ya esta.|
+| Limites de IPv4 | es la direccion IP con base de 32 bits, existe la IPv6 que usa 128 bits |
+| HTC | computación a largo plazo |
 ---
 
 ## Que es un sistema distribuido? 
@@ -277,6 +281,32 @@ Es un middleware basado en mensajes asincrónicos. Permite la comunicación entr
 
 - Cola: Productor → Cola → Consumidor, el consumidor es el nodo de procesamiento y cada nodo toma tareas. 
 
+
+### 8.2 RPC vs MOM
+
+| RPC | MOM |
+|------|------|
+| Comunicación sincrónica | Comunicación asincrónica |
+| Acoplamiento fuerte | Acoplamiento débil |
+| difícil escalar | muy escalable |
+
+
+### 8.3 Queue vs topic
+
+Queue → es un modelo 1:1, un mensaje de envia a una cola especifica y se queda ahi has que alguien lo recoja, es como el correo viejo.
+
+Cada mensaje es procesado por un solo receptor. Si hay varios receptores escuchando la misma cola, compiten por el mensaje; el primero que lo agarra, se lo lleva y el mensaje desaparece de la cola.
+
+Uso común: Procesamiento de tareas pesadas o transacciones financieras donde el orden y la entrega única son vitales.
+
+> Ejemplo real: Un sistema de impresión. Si envías 5 documentos a la cola de la impresora, cada documento se imprime una sola vez. No quieres que 3 impresoras impriman el mismo archivo.
+
+Topic → es un modelo 1:n el mensaje se distribuye a todos los que estan interesados. Un solo mensaje puede ser recibido por múltiples receptores simultáneamente.
+
+Uso común: Notificaciones en tiempo real, actualizaciones de configuración en múltiples servidores o sistemas de monitoreo.
+
+> Ejemplo real: Una suscripción a noticias o alertas de la bolsa. Si el precio del dólar cambia, se publica en el "Topic: Dólar" y todos los usuarios suscritos reciben la notificación al mismo tiempo.
+
 ---
 
 ## Marshalling
@@ -333,3 +363,28 @@ Ejemplo: Servicio usuarios, Servicio pagos, Servicio productos, Servicio notific
 
 Ejemplo: el trabajo de arquitectura o p1.
 
+## 11. Transparencia 
+La transparencia es cuando hay un proceso, pero el usuario no lo percibe. Existen diferentes tipos de transparencia: 
+ 
+
+| Tipo | Significado | ejemplo |
+|------|------|------|
+| Acceso | el usuario no sabe si el recurso es local o remoto | abrirArchivo("datos.txt"), puede estar en mi maquina o en otro servidor|
+| Ubicacion| el susuario no necesita saber dónde está el recurso | mostrarimagen(imagen.png), no sabe donde esta la imagen|
+| migración | el recurso puede moverse de servidor sin afectar al usuario | como un documento de word|
+
+--- 
+
+> ACID:
+
+> * A → atomicidad
+
+> * C → consistencia
+
+> * I → Aislamiento
+
+> * D → Durabilidad
+
+---
+
+ 
