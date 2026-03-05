@@ -99,6 +99,33 @@ Internet → Puerto 80 → Router → Servidor interno 192.168.0.5
 | Mensaje | Comunicación entre procesos |
 | Paquete | Fragmento de datos enviado por red |
 
+- Proxie/Stub es un adptador. se encarga de 
+- Marshalling: Convertir los parámetros en un formato estándar.
+- Transporte: Enviar el mensaje a través de la red (usando protocolos como TCP o UDP).
+- Unmarshalling: Recuperar los datos en el extremo remoto para ejecutar la función.
+
+- Podemos tener dos vistas al momento de tener un sistema distribuido en múltiples maquinas interconectadas por la red. 
+
+1. **HW ->** la vista de una organización física.
+Desde la perspectiva física, el sistema distribuido se desplegará en un
+conjunto de máquinas que se interconectan entre si a través de una red
+de datos
+
+2. **SW ->** la vista de una organización lógica. 
+Desde la perspectiva lógica (tiempo de ejecución) es un conjunto de
+procesos que se comunican vía Interprocess Communication (IPCs) (p.ej.,
+sockets, RPCs, RMI, HTTP, Mensajería, etc).
+
+3. **!!**-> Desde otro punto de vista se puede ver como un conjunto de
+componentes débilmente acoplados los cuales pueden ser desplegados y
+escalados de forma independiente.En el corazón de cada servicio, esta la lógica de negocio. El servicio se comunica a través de interfaces muy bien definidas.
+
+- SPOF: _single point of failure_, es un punto de falla que daña el funcionamiento de todo el sistema en general. 
+
+- repo de la clase: https://github.com/[st0263eafit](https://github.com/st0263eafit)
+
+- **HTTP/2 permite multiplexar múltiples solicitudes en una sola conexión TCP**, mejorando la eficiencia. Las otras opciones son erróneas porque la latencia física depende de la distancia y el ancho de banda depende del medio, no del protocolo.
+
 ---
 
 ## Que es un sistema distribuido? 
@@ -137,36 +164,16 @@ Ejemplos:
 - Amazon
 - Spotify
 
-# Datos 
-- Podemos tener dos vistas al momento de tener un sistema distribuido en múltiples maquinas interconectadas por la red. 
-
-1. **HW ->** la vista de una organización física.
-Desde la perspectiva física, el sistema distribuido se desplegará en un
-conjunto de máquinas que se interconectan entre si a través de una red
-de datos
-
-2. **SW ->** la vista de una organización lógica. 
-Desde la perspectiva lógica (tiempo de ejecución) es un conjunto de
-procesos que se comunican vía Interprocess Communication (IPCs) (p.ej.,
-sockets, RPCs, RMI, HTTP, Mensajería, etc).
-
-3. **!!**-> Desde otro punto de vista se puede ver como un conjunto de
-componentes débilmente acoplados los cuales pueden ser desplegados y
-escalados de forma independiente.En el corazón de cada servicio, esta la lógica de negocio. El servicio se comunica a través de interfaces muy bien definidas.
-
 ---
-# ARQUITECTURA
+
+## 6. ARQUITECTURA
+
 La arquitectura está definida por: 
 - Sus componentes reemplazables: organización lógica y física, la interacción y comunicación, la facilidad para el manejo de complejidad y estabilidad.
 
-### Estilos de arquitectura
-# ARQUITECTURA
-La arquitectura está definida por: 
-- Sus componentes reemplazables: organización lógica y física, la interacción y comunicación, la facilidad para el manejo de complejidad y estabilidad.
+## Estilos de arquitectura
 
-### Estilos de arquitectura
 - Por capas 
-
 Es ordenado y seguro, cada capa solo habla con la de abajo, lo que protege los datos y facilita el mantenimiento, puede llegar a ser mas lento ya que el dato debe atravesar todas las capas para llegar el final a esto se le llama efecto túnel.
 
 <img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/a9ef7c62-6365-4c99-8a30-f8f7eb25d478" />
@@ -185,7 +192,11 @@ Es estandar y simple, cualquier dispositivo que entienda HTTP puede usarla, comp
 
 - Basada en eventos 
 
-- Centradas en Datos 
+Los sistemas reaccionan a eventos.
+
+Ejemplo:
+
+``` Usuario compra producto → Evento generado → Servicio pagos, Servicio inventario, Servicio email, Centradas en Datos ```
 
 - Publicador/Suscriptor
 
@@ -193,56 +204,132 @@ Es super desacoplado lo que permite que sea escalable, como es tan libre no siem
 
 <img width="802" height="283" alt="image" src="https://github.com/user-attachments/assets/cb318836-4d9a-406c-850b-9d4e5986bc4b" />
 
-
 - PEER to PEER (P2P)
 
 resiliencia extrema, si un nodo cae el sistema sigue vivo, cada computadora actua como cliente y servidor al tiempo, es muy dificil de adminitsrar y la seguridad es un reto, ay que no hay un recepcionista. 
 
 <img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/33c9b491-d46b-49d7-8447-af56845de136" />
 
-### Bases de datos 
-- Bases de datos Distribuidas Homogéneas
-- Bases de datos Distribuidas Heterogéneas
-- Bases de datos no estructuradas distribuidas
-(NoSQL)
+- Cliente/Servidor(C/S)
+En esta arquitectura hay un servidor central con el control centralizado, su administración es fácil, el cliente solicita el servicio, esta arquitectura pude generar cuellos de botella y su escalabilidad es limitada.
 
-### Notas
-- SPOF: _single point of failure_, es un punto de falla que daña el funcionamiento de todo el sistema en general. 
+- Arquitectura Hibrida (C/S + P2P)
+ejemplo:
+```
+Cliente → Web Server (C/S)
+Web Server → Nodos de procesamiento (distribuidos)
 
-- repo de la clase: https://github.com/[st0263eafit](https://github.com/st0263eafit)
+El servidor web actúa como cliente de los nodos de procesamiento.
+```
+### 7. Bases de datos distribuidas
 
-- **HTTP/2 permite multiplexar múltiples solicitudes en una sola conexión TCP**, mejorando la eficiencia. Las otras opciones son erróneas porque la latencia física depende de la distancia y el ancho de banda depende del medio, no del protocolo.
+| Tipo | Característica |
+|------|------|
+| Homogéneas | mismo motor |
+| Heterogéneas | diferentes motores |
+| NoSQL | datos no estructurados |
+
+Ejemplos:
+
+- Cassandra
+- MongoDB
+- DynamoDB
+
+---
 
 ## Algoritmos de búsqueda de recursos 
-- Inundación -> es poco eficiente y muy lento.
-- Key-Value -> es determinístico
-- Hash -> aleatorio, nace el termino de DHT(tabla hash distribuida), que es un sistema distribuido que permiten pares Clave-Valor de manera eficiente.
 
-## Middleware
-- es la comunicación entre objetos/componentes/programas que están distribuidos a través de una red.
-- cubre los niveles 5 y 6 del modelo OSI (sesión y presentación) 
-- es la carne de la hamburguesa, es lo que va en la mitad y conecta los dos extremos. 
-- gestiona todo, la comunicación, la seguridad y el hecho de que uno esté en un sistema operativo diferente a otro.
+| Algoritmo | Característica |
+|------|------|
+| Flooding | muy costoso y es poco eficiente |
+| Key-Value | determinístico |
+| Hash | distribución aleatoria |
+
+# Load Balancing
+
+Distribuye tráfico entre múltiples servidores.
+
+Algoritmos:
+
+| Algoritmo | Descripción |
+|------|------|
+| Round Robin | turno entre servidores |
+| Least Connections | servidor con menos conexiones |
+| Hash | basado en IP |
+
+---
+
+## 🍔 8. Middleware
+
+Gestiona todo, la comunicación, la seguridad y el hecho de que uno esté en un sistema operativo diferente a otro. Cubre los niveles 5 y 6 del modelo OSI (sesión y presentación). Es la carne de la hamburguesa, es lo que va en la mitad y conecta los dos extremos. 
+
+Funciones:
+
+- comunicación
+- seguridad
+- interoperabilidad
+---
+### 8.1. MOM (Message Oriented Middleware)
+
+Es un middleware basado en mensajes asincrónicos. Permite la comunicación entre componentes sin que estén acoplados. es escalable, tiene manejo de picos de carga y tolerancia a fallos.
+
+**Modelos de comunicación MOM**
+
+- Cola: Productor → Cola → Consumidor, el consumidor es el nodo de procesamiento y cada nodo toma tareas. 
+
+---
+
+## Marshalling
+
+Convierte datos a formato estándar.
+
+## Unmarshalling
+
+Reconstruye los datos en el destino. 
+
 <img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/48efb33d-76b7-4189-8acb-61f1a00864f4" />
 
-- **Marshalling** (empaqueta) y **Unmarshallin** (desempaquetar) es el proceso de transformar los datos locales a un formato estándar y universal que cualquier maquina pueda entender y nuevamente volverlos a su estado inicial. (adaptadores),
 
->  Proxie/Stub es un adptador. se encarga de 
-> - Marshalling: Convertir los parámetros en un formato estándar.
-> - Transporte: Enviar el mensaje a través de la red (usando protocolos como TCP o UDP).
-> - Unmarshalling: Recuperar los datos en el extremo remoto para ejecutar la función.
 
-## RPC (remote procedure call)
+## 9. RPC (remote procedure call)
 Es un middleware de invocacion remota, permite que un proceso ejecute un procedimiento, funciono metodo en otro espacio de direccionamiento de manera transparente. Actua como una capa de abstracción sobre la red. 
+
+Cliente → RPC → Servidor
 
 > La transparencia en RPC significa que el programador invoca funciones sin notar que ocurren en la red, simulando una llamada local. No elimina la latencia de la red, no es una medida de seguridad ni altera el hardware físico.
 
 ## Clúster vs Grid computing 
-**cluster ->** un grupo de máquinas que actúan como una sola supercomputadora muy eficiente porque están "cerca" y son "iguales". El salón de informática o cualquiera de cómputo de la u. Hace rateras pesadas mas rapido.
+**cluster →** un grupo de máquinas que actúan como una sola supercomputadora muy eficiente porque están "cerca" y son "iguales". El salón de informática o cualquiera de cómputo de la u. Hace rateras pesadas mas rapido.
 Tipos de cluster:
-> El clúster de Alto Rendimiento (HPC) está diseñado específicamente para procesar tareas que requieren gran potencia de cálculo de forma coordinada. HAC se enfoca en disponibilidad y HTC en rendimiento a largo plazo.
 
+| Tipo | Uso |
+|-----|-----|
+| HPC | alto rendimiento |
+| HAC | alta disponibilidad |
+| HTC | computación a largo plazo |
 
-**Grid computing ->** modelo a gran escala, donde conectas recursos de distintos dueños, en diferentes países y con sistemas variados.Max flexible y masivo.
+**Grid computing →** modelo a gran escala, donde conectas recursos de distintos dueños, en diferentes países y con sistemas variados. Mas flexible y masivo.Todos comparten poder de computo.
 
+## 10. CAP Theorem 
+Un sistema distribuido solo puede garantizar **dos de tres propiedades**:
+
+| Propiedad | Significado |
+|------|------|
+| Consistency | todos ven el mismo dato |
+| Availability | siempre hay respuesta |
+| Partition Tolerance | funciona incluso con fallos de red |
+
+> Ejemplo:
+> CP → Consistency + Partition tolerance
+> AP → Availability + Partition tolerance
+
+## Microservices vs monolitos 
+
+- Microservicios: Arquitectura donde la aplicación se divide en **servicios pequeños independientes**.
+
+Ejemplo: Servicio usuarios, Servicio pagos, Servicio productos, Servicio notificaciones
+
+- Monolito: arquitectura conjunta en un solo sitio
+
+Ejemplo: el trabajo de arquitectura o p1.
 
