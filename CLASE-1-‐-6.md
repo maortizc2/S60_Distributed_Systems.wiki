@@ -61,58 +61,81 @@ Mapea puertos externos hacia dispositivos internos.
 
 Ejemplo:
 
-``` mermaid 
-Internet 
-↓
-
-Puerto 80
-
-↓
-
-Router
-
-↓
-
-Servidor interno 192.168.0.5
-```
+Internet → Puerto 80 → Router → Servidor interno 192.168.0.5
 
 ***
 
-## Protocolos de aplicacion.
-<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/d5411900-3dd8-466e-87f0-e0a9e078116d" />
+## 3. Protocolos de aplicación.
 
-- HTTP: web (protocolo de comunicacion)
-- HTTPS: web seguro 
-- SMTP/ IMAP/ POP3: mail
-- DNS: servicio que perimite la traduccion de Nombres a IP y de IP a nombres (ejemplo de un nombre: hotsname.domain), ademas los DNS ayudan a localizar recursos.
+| Protocolo | Uso |
+|------|------|
+| HTTP | Comunicación web |
+| HTTPS | Web segura |
+| SMTP | Envío de correos |
+| IMAP | Lectura de correos |
+| POP3 | Descarga de correos |
+| DNS | Traducción nombre → IP y también ayuda a **localizar servicios en Internet**|
+
+> El **DNS** traduce: google.com → 142.250.190.14
+
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/d5411900-3dd8-466e-87f0-e0a9e078116d" />
 
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/8e1177ad-01da-40fc-8507-62a3ce6b8233" />
 
-## Modelos de consistencia 
-1. Strict Consistency (Consistencia Estricta)
-2. Sequential Consistency (Consistencia Secuencial)
-3. Eventual Consistency (Consistencia Eventual)
+## 4. Modelos de consistencia 
 
-# Introducción - conceptos básicos 
-- programa: código que se compila.
-- proceso: código que se ejecuta 
-- mensaje: se utiliza para comunicar el proceso 
-- paquete: porcion del mesaje que se envia por la red 
+| Modelo | Explicación |
+|------|------|
+| Strict Consistency | Siempre se ve el valor más reciente |
+| Sequential Consistency | Todas las operaciones siguen el mismo orden |
+| Eventual Consistency | Los datos eventualmente se sincronizan |
+
+## 5. Conceptos Básicos
+
+| Concepto | Definición |
+|------|------|
+| Programa | Código compilado |
+| Proceso | Programa ejecutándose |
+| Mensaje | Comunicación entre procesos |
+| Paquete | Fragmento de datos enviado por red |
+
+---
 
 ## Que es un sistema distribuido? 
-" Un sistema distribuido es un sistema de procesamiento de información que contiene un número de computadores independiente que cooperan entre sí sobre una red de comunicaciones con el fin de alcanzar un objetivo específico".
+- Un sistema distribuido es un sistema de procesamiento de información que contiene un número de computadores independiente que cooperan entre sí sobre una red de comunicaciones con el fin de alcanzar un objetivo específico.
+
+- Sistema de procesamiento formado por múltiples computadoras independientes que cooperan a través de una red para lograr un objetivo común.
+
+```Proceso A → envía petición → Proceso B```
 
 En un sistema distribuido, si un proceso A
 envía una petición a un proceso B y no recibe
-respuesta, es IMPOSIBLE saber el porque.
+respuesta,es imposible saber si:
+
+- B falló
+- la red falló
+- hay latencia
+- el mensaje se perdió
+
+---
 
 ## ¿Por qué construir Sistemas Distribuidos?
-Necesidad de aprovechar eficientemente los recursos, mejorar la
-**disponibilidad** y **rendimiento**, y enfrentar las dinámicas
-cambiantes y desafíos actuales de las organizaciones y la
-informática a** escala**.
-Ya todas las apps hoy en día son distribuidas, muy pocas son
-centralizadas o standalone.
+
+Permiten:
+
+- aprovechar recursos
+- mejorar rendimiento
+- mejorar disponibilidad
+- escalar sistemas
+
+Hoy casi todas las aplicaciones modernas son **distribuidas**.
+
+Ejemplos:
+
+- Netflix
+- Google
+- Amazon
+- Spotify
 
 # Datos 
 - Podemos tener dos vistas al momento de tener un sistema distribuido en múltiples maquinas interconectadas por la red. 
